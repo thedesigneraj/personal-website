@@ -1,0 +1,254 @@
+export const meta = {
+  title: "Loanez",
+  kind: "Study abroad loan app",
+  tagline: "Compare study abroad loans and apply in one place.",
+  summary:
+    "Compare education loans from 20+ lenders, see what you'll really pay and what your co-applicant signs up for, then apply and track it, all in one place.",
+  year: "2026",
+  fields: "UX research, UI/UX, product design",
+  research: "1 user interview, 3 personas",
+  cover: {
+    src: "/work/loanez/cover.webp",
+    alt: "Loanez: compare study abroad loans and apply in one place. Welcome, lender comparison and application tracking screens.",
+  },
+};
+
+Compare study abroad loans from 20+ lenders, see the real cost, and apply in one place.
+
+<StatStrip
+  items={[
+    { value: "20+", label: "lenders in one list" },
+    { value: "60s", label: "to see your options" },
+    { value: "1 form", label: "for every bank" },
+  ]}
+/>
+
+## The problem
+
+<BigQuestions items={["Which bank will fund me?", "What will it really cost?", "What happens after I apply?"]} />
+
+## Try it
+
+<Prototype
+  src="https://embed.figma.com/proto/I4bgnDuyH6s0fuTzTPjxyq/Net-Bramha-task?node-id=90-2436&viewport=-9425%2C-3997%2C0.73&scaling=scale-down&content-scaling=fixed&starting-point-node-id=90%3A2436&page-id=0%3A1&embed-host=share"
+  title="Loanez interactive prototype"
+/>
+
+## Who it's for
+
+<ImageGrid
+  items={[
+    { src: "/work/loanez/persona-nithin.webp", alt: "Persona: Nithin, 25, planning a master's in the UK. Needs a faster eligibility answer, a clear cost breakdown and EMI, and tracking tied to his visa date.", w: 449, h: 532, caption: "Nithin, 25 · primary, from a real interview" },
+    { src: "/work/loanez/persona-sharan.webp", alt: "Persona: Sharan, 18, first-generation undergraduate. Needs an easier process and a real person to talk to.", w: 449, h: 532, caption: "Sharan, 18 · the first-generation student" },
+    { src: "/work/loanez/persona-ravi.webp", alt: "Persona: Ravi, 48, the cautious parent. Needs his liability in plain words and a clear, transparent process.", w: 449, h: 532, caption: "Ravi, 48 · the cautious parent" },
+  ]}
+/>
+
+<div className="mx-auto max-w-3xl">
+  <Shot
+    src="/work/loanez/empathy-map.webp"
+    alt="Empathy map for Nithin, 25. Thinks: is 30 lakh too much to ask, will our house be at risk, will it be approved before my visa, how do I apply. Feels: overwhelmed, confused, anxious, excited, guilty, pressure. Says: can I even get a loan, does no work experience matter, where do I start, what's collateral, which bank has less interest. Does: asks friends, searches about education loans, compares banks, talks to his father, adds up costs himself."
+    width={1144}
+    height={1266}
+    caption="Empathy map from the interview with Nithin."
+  />
+</div>
+
+## Nithin's journey
+
+<UseCase
+  eyebrow="Use case · persona 01"
+  title="Nithin applies for a ₹30L study abroad loan"
+  facts={[
+    { k: "Trigger", v: "Conditional offer from Bournemouth University" },
+    { k: "Goal", v: "Know about eligibility and EMI, then apply" },
+    { k: "Support", v: "Father as co-applicant" },
+    { k: "Deadline", v: "Visa in 6 weeks" },
+  ]}
+  steps={[
+    { label: "Sign up", feel: "Hopeful", tone: "good", mood: "plain" },
+    { label: "Personal details", feel: "Hopeful", tone: "neutral", mood: "plain" },
+    { label: "Education", feel: "Hopeful", tone: "neutral", mood: "plain" },
+    { label: "Loan needed", feel: "Confused", tone: "neutral", mood: "negative" },
+    { label: "Co-applicant", feel: "Worried", tone: "stress", mood: "negative" },
+    { label: "Documents", feel: "Busy", tone: "stress", mood: "plain" },
+    { label: "Review", feel: "Clear", tone: "neutral", mood: "positive" },
+    { label: "Compare banks", feel: "Relieved", tone: "neutral", mood: "positive" },
+    { label: "Easy loan apply", feel: "Confident", tone: "neutral", mood: "positive" },
+    { label: "Under review", feel: "Informed", tone: "good", mood: "positive" },
+  ]}
+  branches={[
+    { at: 3, title: "No final offer letter", text: "Continue; upload before sanction" },
+    { at: 5, title: "Eligibility unclear", text: "Show what's missing; offer an advisor" },
+    { at: 8, title: "No lender matches", text: "Explain why; suggest a lower amount or collateral" },
+    { at: 10, title: "Lender needs more", text: "\"Action needed\" with one task" },
+  ]}
+  outcome="Submitted in one or two sessions, knows his EMI and his co-applicant's role, and can track progress toward a sanction letter for his visa."
+/>
+
+## User flow
+
+<FlowMap
+  legend={[
+    { tone: "blue", label: "profile and lenders" },
+    { tone: "orange", label: "co-applicant and documents" },
+    { tone: "green", label: "apply and track" },
+  ]}
+  stages={[
+    {
+      stage: "Sign in and profile",
+      nodes: [
+        { label: "Welcome", sub: "Sign in with phone number", shape: "pill", tone: "green" },
+        { label: "Verify OTP", tone: "blue" },
+        { label: "About you", sub: "Personal details", tone: "blue" },
+        { label: "Your studies", sub: "University, course, country", tone: "blue" },
+        { label: "Your costs", sub: "Tuition, living, other, loan amount", tone: "blue" },
+      ],
+    },
+    {
+      stage: "Co-applicant",
+      decision: { label: "Add co-applicant", tone: "orange" },
+      paths: [
+        {
+          label: "fill it in yourself",
+          nodes: [
+            { label: "Co-applicant details", sub: "Name, phone, email", tone: "orange" },
+            { label: "Co-applicant finances", sub: "Employment, salary, EMIs, collateral", tone: "orange" },
+            { label: "Upload documents", sub: "KYC, salary slips, 6-month bank statements", tone: "orange" },
+          ],
+        },
+        {
+          label: "send an invite",
+          nodes: [
+            { label: "Invite sent", sub: "Co-applicant shows pending", tone: "orange" },
+            { label: "Parent adds finances", sub: "Documents and OTP consent", tone: "orange", async: true },
+            { label: "Upload own documents", tone: "orange" },
+          ],
+        },
+      ],
+    },
+    {
+      stage: "Review",
+      nodes: [{ label: "Review application", sub: "Filled once, used for every lender", tone: "orange" }],
+    },
+    {
+      stage: "Compare",
+      nodes: [
+        { label: "Home", sub: "Matched lenders", tone: "blue" },
+        { label: "Sort by", sub: "", shape: "diamond", tone: "green" },
+        { label: "Lender list", sub: "Lowest rate, lowest EMI or no collateral", tone: "green" },
+        { label: "Offer details", sub: "Chosen bank", tone: "blue" },
+      ],
+    },
+    {
+      stage: "Apply",
+      nodes: [
+        { label: "Confirm application", sub: "Documents already uploaded", tone: "green" },
+        { label: "Acknowledgement", sub: "Sent to the bank", shape: "pill", tone: "green" },
+      ],
+    },
+    {
+      stage: "Track",
+      nodes: [{ label: "Applications", sub: "Timeline, visa and fee deadlines", tone: "green" }],
+      decision: { label: "Lender update", tone: "orange" },
+      paths: [
+        { label: "approved", nodes: [{ label: "Sanction letter", sub: "Fees paid to university", shape: "pill", tone: "blue" }] },
+        { label: "needs more", nodes: [{ label: "Upload requested documents", sub: "Then back to Applications", tone: "orange" }] },
+      ],
+    },
+  ]}
+/>
+
+## Six decisions
+
+<DecisionGrid
+  items={[
+    {
+      title: "Fill once, apply anywhere",
+      text: "Details and documents are collected once, then shared with whichever lender Nithin picks. No repeat forms, no branch visits.",
+      solves: "collecting documents, following up with banks",
+    },
+    {
+      title: "Compare lenders side by side",
+      text: "Matched lenders in one list, sortable by lowest rate, lowest EMI or no collateral, like comparing flights.",
+      solves: "finding a bank, understanding rates",
+    },
+    {
+      title: "Show the true cost, not just the rate",
+      text: "Each offer shows EMI, total repayment, processing fee and when EMIs start, in plain words (\"No EMI while you study\").",
+      solves: "repayment conditions",
+    },
+    {
+      title: "Collateral visible upfront",
+      text: "A \"No collateral\" filter and a tag on every offer, so families know early if their property is involved.",
+      solves: "collateral or guarantor confusion",
+    },
+    {
+      title: "Co-applicant, two ways",
+      text: "Nithin fills his father's details himself, or sends a WhatsApp invite. Pending status shows until the father finishes.",
+      solves: "coordinating with parents",
+    },
+    {
+      title: "Deadline-aware tracking",
+      text: "Home and Applications show visa and fee-due dates, every step after submitting, and one clear \"action needed\" task.",
+      solves: "deadlines, what happens after approval",
+    },
+  ]}
+/>
+
+## Screens
+
+### Get started
+
+<PhoneGrid
+  cols={3}
+  items={[
+    { src: "/work/loanez/s01-welcome.webp", alt: "Welcome screen: compare 20+ study abroad loan options in 60 seconds, sign in with your mobile number", label: "welcome", h: 874 },
+    { src: "/work/loanez/s02-otp.webp", alt: "Enter the six-digit OTP to sign in", label: "sign in", h: 874 },
+    { src: "/work/loanez/s03-about-you.webp", alt: "About you: name as on PAN card, date of birth, PIN code, email, Aadhaar and PAN upload", label: "about you", h: 874 },
+  ]}
+/>
+
+### Your application
+
+<PhoneGrid
+  cols={4}
+  items={[
+    { src: "/work/loanez/s04-studies.webp", alt: "Your studies: qualification, work experience, country, university, course, offer letter status and uploads", label: "your studies", h: 1243 },
+    { src: "/work/loanez/s05-cost.webp", alt: "What will it cost: tuition, suggested living cost, visa and flights, family contribution, and the amount you'll borrow", label: "what it costs", h: 874 },
+    { src: "/work/loanez/s06-who.webp", alt: "Who's applying with you: parent, guardian or spouse, invite them by WhatsApp or email, or fill in their details yourself", label: "co-applicant", h: 874 },
+    { src: "/work/loanez/s07-coapplicant.webp", alt: "Co-applicant details and income: relationship, employment, take-home pay, existing EMIs, collateral and documents", label: "their details", h: 1681 },
+  ]}
+/>
+
+### Compare and choose
+
+<PhoneGrid
+  cols={3}
+  items={[
+    { src: "/work/loanez/s08-review.webp", alt: "Review: your course, amount and documents, your co-applicant's details, and the key terms in plain language", label: "review once", h: 1144 },
+    { src: "/work/loanez/s09-lenders.webp", alt: "Lenders for your ₹30,00,000: sorted by lowest rate, lowest EMI or no collateral, with interest, EMI, fees and sanction time", label: "compare lenders", h: 1434 },
+    { src: "/work/loanez/s10-lender.webp", alt: "Alpha Bank details: monthly EMI, interest rate, total repayment, processing fee, collateral, and whether it fits your visa deadline", label: "lender details", h: 987 },
+  ]}
+/>
+
+### Apply and track
+
+<PhoneGrid
+  cols={3}
+  items={[
+    { src: "/work/loanez/s11-confirm.webp", alt: "Confirm your application: everything ready, key terms, consent to a credit check, submit to Alpha Bank", label: "confirm", h: 918 },
+    { src: "/work/loanez/s12-sent.webp", alt: "Sent to Alpha Bank: application number, decision time and what happens next", label: "sent", h: 874 },
+    { src: "/work/loanez/s13-track.webp", alt: "My application: status, visa appointment countdown, fee due, and steps from submitted to fees paid to the university", label: "track it", h: 874 },
+  ]}
+/>
+
+## Style guide
+
+<Shot
+  src="/work/loanez/style-guide.webp"
+  alt="Loanez style guide: primary blue, tint, ink, muted, success, warning and error colours, Montserrat type scale, button and input styles"
+  width={1652}
+  height={871}
+  caption="Colour, type and components."
+/>
